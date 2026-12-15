@@ -2,7 +2,7 @@ name: Stats
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4,10,16,22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,14 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Draw the activity card
+      - name: Draw the activity card and export the numbers
         run: python3 scripts/stats.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Save it if something changed
         run: |
-          git diff --quiet -- assets && exit 0
+          git add assets stats.json
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update the activity card"
+          git commit -m "Update my activity"
           git push
