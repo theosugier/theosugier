@@ -1,6 +1,7 @@
-"""Draws assets/stats.svg and assets/stats-mobile.svg from my public GitHub data.
+"""Draws assets/stats.svg and assets/stats-mobile.svg from my public GitHub data,
+and writes stats.json, which my portfolio reads to show the same numbers.
 
-Runs every day in GitHub Actions (see .github/workflows/stats.yml). Standard library only.
+Runs four times a day in GitHub Actions (see .github/workflows/stats.yml). Standard library only.
 Local preview: python scripts/stats.py data.json
 """
 import datetime as dt
@@ -11,6 +12,7 @@ import sys
 import urllib.request
 from html import escape
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from outline import outline
 
@@ -18,9 +20,9 @@ USER = "theosugier"
 WEEKS = 18
 ROOT = Path(__file__).resolve().parent.parent
 QUERY = """query($u:String!){user(login:$u){
-  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
+  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}
   repositories(first:100,privacy:PUBLIC,isFork:false,ownerAffiliations:OWNER){totalCount
-    nodes{name languages(first:12,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}"""
+    nodes{name description pushedAt primaryLanguage{name} languages(first:12,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}"""
 EMBERS = ["#2a1f1c", "#6b2c1c", "#b5462f", "#f0822f", "#ffc36a"]
 LANGS = {"Go": "#5CC6D2", "Python": "#FFC36A", "HTML": "#FF7F5C", "CSS": "#B48CF0", "JavaScript": "#FFE08A", "C": "#8FB7FF"}
 
@@ -65,6 +67,32 @@ def summary(user):
         ],
         "repos": user["repositories"]["totalCount"],
         "langs": shown,
+    }
+
+
+def export(user):
+    """The raw numbers, for https://theosugier.vercel.app"""
+    levels = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+    paris = dt.datetime.now(ZoneInfo("Europe/Paris"))
+    repos = sorted((r for r in user["repositories"]["nodes"] if r["name"] != USER), key=lambda r: r["pushedAt"], reverse=True)
+    return {
+        "updated": f"{paris:%Y-%m-%d}",
+        "total": calendar["totalContributions"],
+        "repoCount": user["repositories"]["totalCount"],
+        "days": [
+            [d["date"], d["contributionCount"], levels.index(d["contributionLevel"])]
+            for w in calendar["weeks"] for d in w["contributionDays"]
+        ],
+        "repos": [
+            {
+                "name": r["name"],
+                "description": r["description"] or "",
+                "language": (r["primaryLanguage"] or {}).get("name", ""),
+                "pushed": r["pushedAt"][:10],
+            }
+            for r in repos
+        ],
     }
 
 
@@ -161,4 +189,6 @@ def draw(data):
 
 
 if __name__ == "__main__":
-    draw(summary(json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else fetch()))
+    me = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else fetch()
+    draw(summary(me))
+    (ROOT / "stats.json").write_text(json.dumps(export(me), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
