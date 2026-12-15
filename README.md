@@ -16,12 +16,12 @@ I'm **Théo Sugier**, a cybersecurity student at **Ynov Campus Aix-en-Provence**
 ## Projects
 
 <p align="center">
-  <a href="https://theosugier.vercel.app/projets/enixus-ai"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-enixus-ai.svg" width="395" alt="Enixus AI: seven AI agents for a lab"></a>
-  <a href="https://theosugier.vercel.app/projets/datadex"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-datadex.svg" width="395" alt="DataDex: data breaches, sorted and filterable, in Go"></a>
-  <a href="https://theosugier.vercel.app/projets/leurre"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-leurre.svg" width="395" alt="Leurre: encrypts a message and hides it in an ordinary sentence"></a>
-  <a href="https://theosugier.vercel.app/projets/aubefer"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-aubefer.svg" width="395" alt="AUBEFER: a turn-based RPG in the terminal, in Go"></a>
-  <a href="https://theosugier.vercel.app/projets/frappe-l-oeuf"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-frappe-l-oeuf.svg" width="395" alt="Frappe l’Œuf !: my Roblox game"></a>
-  <a href="https://theosugier.vercel.app/projets/peachly"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-peachly.svg" width="395" alt="Peachly: a dating app for pairs of friends"></a>
+  <a href="https://theosugier.vercel.app/projets/enixus-ai"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-enixus-ai.svg" width="375" alt="Enixus AI: seven AI agents for a lab"></a>
+  <a href="https://theosugier.vercel.app/projets/datadex"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-datadex.svg" width="375" alt="DataDex: data breaches, sorted and filterable, in Go"></a>
+  <a href="https://theosugier.vercel.app/projets/leurre"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-leurre.svg" width="375" alt="Leurre: encrypts a message and hides it in an ordinary sentence"></a>
+  <a href="https://theosugier.vercel.app/projets/aubefer"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-aubefer.svg" width="375" alt="AUBEFER: a turn-based RPG in the terminal, in Go"></a>
+  <a href="https://theosugier.vercel.app/projets/frappe-l-oeuf"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-frappe-l-oeuf.svg" width="375" alt="Frappe l’Œuf !: my Roblox game"></a>
+  <a href="https://theosugier.vercel.app/projets/peachly"><img src="https://raw.githubusercontent.com/theosugier/theosugier/main/assets/p-peachly.svg" width="375" alt="Peachly: a dating app for pairs of friends"></a>
 </p>
 
 <p align="center"><a href="https://theosugier.vercel.app/projets">See all 26 projects</a></p>
