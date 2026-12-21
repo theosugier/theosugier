@@ -152,7 +152,7 @@ def languages(langs, x, y, width, step):
 def window(width, height, title, note, body, label):
     buttons = ""
     for i, (fill, icon) in enumerate([("#ffb04e", "M-4 0H4"), ("#3aa5b6", "M-3-3H3V3H-3z"), ("#ea5f45", "M-3-3 3 3M3-3-3 3")]):
-        buttons += f'<g transform="translate({width - 92 + i * 33} 25)"><rect x="-10" y="-10" width="20" height="20" rx="6" fill="{fill}"/><path d="{icon}" stroke="#2a1410" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
+        buttons += f'<g transform="translate({width - 92 + i * 33} 25)"><circle r="11" fill="#fff" fill-opacity=".13"/><path d="{icon}" stroke="#FFF8EE" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
     glyphs = json.loads((ROOT / "scripts" / "glyphs.json").read_text(encoding="utf-8"))
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(label)}">
 <style>.day{{animation:in .5s cubic-bezier(.2,.8,.2,1) both}}.hot{{animation:in .5s cubic-bezier(.2,.8,.2,1) both,glow 3.2s ease-in-out infinite}}
@@ -162,9 +162,9 @@ def window(width, height, title, note, body, label):
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
 <defs><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC36A" stop-opacity=".75"/><stop offset=".35" stop-color="#FF7F5C" stop-opacity=".35"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#2FA7B8" stop-opacity=".55"/></linearGradient>
 <radialGradient id="warm" cx=".85" cy="1" r=".8"><stop stop-color="#b5462f" stop-opacity=".3"/><stop offset="1" stop-color="#b5462f" stop-opacity="0"/></radialGradient></defs>
-<rect width="{width}" height="{height}" rx="15" fill="#17110f"/><rect width="{width}" height="{height}" rx="15" fill="url(#warm)"/>
-<path d="M1 49H{width - 1}" stroke="#fff" stroke-opacity=".08"/><rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="14.5" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
-<text class="b" x="22" y="31" font-size="16.5" fill="#f6ebdd">{title}</text><text x="{width - 118}" y="31" font-size="14" text-anchor="end" fill="#b9aca0">{note}</text>{buttons}
+<rect width="{width}" height="{height}" rx="15" fill="#17110f"/><path d="M0 49V15a15 15 0 0 1 15-15H{width - 15}a15 15 0 0 1 15 15V49z" fill="#33241f"/>
+<path d="M1 49H{width - 1}" stroke="#fff" stroke-opacity=".08"/><rect x=".75" y=".75" width="{width - 1.5}" height="{height - 1.5}" rx="14.5" fill="none" stroke="#FFE8D0" stroke-opacity=".17" stroke-width="1.5"/>
+<text class="b" x="{width / 2}" y="31" font-size="16.5" text-anchor="middle" fill="#f6ebdd">{title}</text><text x="22" y="31" font-size="14" fill="#b9aca0">{note}</text>{buttons}
 {body}</svg>
 """
     return outline(svg, glyphs)
